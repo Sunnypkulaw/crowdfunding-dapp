@@ -8,13 +8,11 @@ import { DeployFunction } from "hardhat-deploy/types";
  */
 const deployCrowdFund: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
   const { deployer } = await hre.getNamedAccounts();
-  const { deploy, get } = hre.deployments;
-
-  const fundingRecipient = await get("FundingRecipient");
+  const { deploy } = hre.deployments; // 只保留 deploy，删除 get
 
   await deploy("CrowdFund", {
     from: deployer,
-    args: [fundingRecipient.address],
+    args: [], // 空数组，不是 [fundingRecipient.address]
     log: true,
     autoMine: true,
   });

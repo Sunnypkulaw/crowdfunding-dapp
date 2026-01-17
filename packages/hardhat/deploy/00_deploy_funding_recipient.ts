@@ -1,22 +1,18 @@
 import { HardhatRuntimeEnvironment } from "hardhat/types";
 import { DeployFunction } from "hardhat-deploy/types";
 
-/**
- * Deploys a contract named "FundingRecipient" using the deployer account.
- *
- * @param hre HardhatRuntimeEnvironment object.
- */
-const deployFundingRecipient: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
+const deployCrowdFund: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
   const { deployer } = await hre.getNamedAccounts();
   const { deploy } = hre.deployments;
 
-  await deploy("FundingRecipient", {
+  await deploy("CrowdFund", {
     from: deployer,
+    args: [],
     log: true,
     autoMine: true,
   });
 };
 
-export default deployFundingRecipient;
+export default deployCrowdFund;
 
-deployFundingRecipient.tags = ["FundingRecipient"];
+deployCrowdFund.tags = ["CrowdFund"];

@@ -13,10 +13,8 @@ export const ContributeContractInteraction = ({ address }: { address?: string })
   const { address: connectedAddress } = useAccount();
 
   const { data: crowdFundContract } = useDeployedContractInfo({ contractName: "CrowdFund" });
-  const { data: fundingRecipientContract } = useDeployedContractInfo({ contractName: "FundingRecipient" });
 
   const { data: crowdFundContractBalance } = useWatchBalance({ address: crowdFundContract?.address });
-  const { data: fundingRecipientBalance } = useWatchBalance({ address: fundingRecipientContract?.address });
 
   const { targetNetwork } = useTargetNetwork();
 
@@ -39,9 +37,9 @@ export const ContributeContractInteraction = ({ address }: { address?: string })
     watch: true,
   });
 
-  const { data: isFundingCompleted } = useScaffoldReadContract({
-    contractName: "FundingRecipient",
-    functionName: "completed",
+  const { data: funded } = useScaffoldReadContract({
+    contractName: "CrowdFund",
+    functionName: "funded",
     watch: true,
   });
 
@@ -49,22 +47,22 @@ export const ContributeContractInteraction = ({ address }: { address?: string })
 
   return (
     <div className="flex items-center flex-col flex-grow w-full px-4 gap-12">
-      {isFundingCompleted && (
+      {funded && (
         <div className="flex flex-col items-center gap-2 bg-base-100 shadow-lg shadow-secondary border-8 border-secondary rounded-xl p-6 mt-12 w-full max-w-lg">
-          <p className="block m-0 font-semibold">🎉 Crowdfunding contract triggered FundingRecipient 🎉</p>
+          <p className="block m-0 font-semibold">🎉 Crowdfunding Completed! 🎉</p>
           <div className="flex items-center">
             <ETHToPrice
-              value={fundingRecipientBalance ? formatEther(fundingRecipientBalance.value) : undefined}
+              value={crowdFundContractBalance ? formatEther(crowdFundContractBalance.value) : undefined}
               className="text-[1rem]"
             />
-            <p className="block m-0 text-lg -ml-1">received</p>
+            <p className="block m-0 text-lg -ml-1">sent to recipient</p>
           </div>
         </div>
       )}
 
       <div
         className={`flex flex-col items-center space-y-8 bg-base-100 shadow-lg shadow-secondary border-8 border-secondary rounded-xl p-6 w-full max-w-lg ${
-          !isFundingCompleted ? "mt-24" : ""
+          !funded ? "mt-24" : ""
         }`}
       >
         <div className="flex flex-col w-full items-center">
